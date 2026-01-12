@@ -405,10 +405,273 @@ Contributors will be:
 
 ## Contact
 
-For questions about this AGENTS.md file or the project in general:
-- GitHub: https://github.com/uapp/protocol
-- Email: hello@uapp.dev
+For questions about this AGENTS.md file or project in general:
+- GitHub: https://github.com/developerfred/pandb
+- Email: codingsh@pm.me
+- Telegram: @codingsh
 - Discord: https://discord.gg/uapp
+
+---
+
+## Multi-Agent Collaboration
+
+This project is designed for parallel agent coordination using swarm patterns.
+
+### When to Spawn Multiple Agents
+
+Multiple agents should work in parallel when:
+
+1. **Cross-Language Implementation:**
+   - One agent: TypeScript SDK implementation
+   - One agent: Python SDK implementation
+   - One agent: Go SDK implementation
+   - Work simultaneously, not sequentially
+
+2. **Documentation & Examples:**
+   - One agent: Protocol documentation updates
+   - One agent: Tutorial writing
+   - One agent: Code examples
+   - Parallel execution across files
+
+3. **Testing & Validation:**
+   - One agent: Unit tests
+   - One agent: Integration tests
+   - One agent: E2E tests
+   - Concurrent test execution
+
+4. **Infrastructure Components:**
+   - One agent: Service registry backend
+   - One agent: Payment facilitator service
+   - One agent: Monitoring dashboard
+   - Independent development paths
+
+### Swarm Coordination Pattern
+
+```
+┌──────────────────────────────────────────────────────────┐
+│                  Coordinator Agent                   │
+│  - Decomposes tasks into atomic subtasks          │
+│  - Assigns work to specialist agents            │
+│  - Monitors progress and collects results        │
+│  - Handles conflicts and dependencies           │
+└───────────────┬──────────────────────────────┘
+                │
+      ┌─────────┼─────────┐
+      │         │         │
+┌─────▼────┐ ┌──▼──┐ ┌──▼────┐
+│  Agent A  │ │Agent B│ │Agent C │
+│  (TS SDK) │ │(Python)│ │(Go SDK)│
+└─────┬────┘ └───┬──┘ └───┬────┘
+      │           │          │
+      └─────────┴──────────┘
+                │
+          ┌─────▼─────┐
+          │ Integration  │
+          │   & Merge   │
+          └─────┬─────┘
+                │
+        ┌───────▼────────┐
+        │   Repository   │
+        │   Updates     │
+        └───────────────┘
+```
+
+### Agent Roles
+
+**Coordinator Agent (Oracle):**
+- Task decomposition and planning
+- Dependency management
+- Conflict resolution
+- Integration and finalization
+
+**Specialist Agents (Swarm Workers):**
+- Autonomous execution of assigned tasks
+- Parallel development
+- Atomic commits
+- Independent verification
+
+**Verification Agents:**
+- Code review and validation
+- Test execution and reporting
+- Security audit
+- Documentation verification
+
+### Current Active Tasks
+
+**Phase 1: SDK Implementation (Parallel)**
+- [ ] Agent 1: Implement UAPP TypeScript SDK core
+  - Payment client
+  - Signature verification
+  - Network adapters (EVM, SVM)
+  - Wallet integration
+  - Middleware for Express/Next.js
+
+- [ ] Agent 2: Implement ACDP TypeScript SDK core
+  - Discovery client
+  - Comparison engine
+  - Procurement workflow
+  - Registry API client
+
+- [ ] Agent 3: Implement UAPP Python SDK core
+  - Payment client
+  - Signature verification
+  - Network adapters
+  - Wallet integration
+  - Flask/FastAPI middleware
+
+- [ ] Agent 4: Implement ACDP Python SDK core
+  - Discovery client
+  - Comparison engine
+  - Procurement workflow
+  - Registry API client
+
+**Phase 2: Testing & Validation (Parallel)**
+- [ ] Agent 5: Create comprehensive test suite
+  - Unit tests for all SDK functions
+  - Integration tests for protocol flows
+  - E2E tests for complete journeys
+  - Mock payment providers
+  - Test coverage > 80%
+
+- [ ] Agent 6: Create example implementations
+  - Service provider examples
+  - Agent usage examples
+  - Integration tutorials
+  - Best practices guide
+
+**Phase 3: Infrastructure (Parallel)**
+- [ ] Agent 7: Build service registry backend
+  - REST API implementation
+  - Database schema design
+  - Search and filtering
+  - Reputation tracking
+  - Web UI for discovery
+
+- [ ] Agent 8: Build payment facilitator service
+  - Payment verification API
+  - Gasless transaction support
+  - Multi-network routing
+  - Settlement orchestration
+  - Monitoring dashboards
+
+### Coordination Protocol
+
+When multiple agents work on this project:
+
+1. **Initialization:**
+   - Swarm coordinator spawns specialist agents
+   - Each agent receives specific task assignment
+   - Clear ownership boundaries defined
+   - Communication channels established
+
+2. **Parallel Execution:**
+   - Agents work independently on assigned tasks
+   - No blocking dependencies between same-phase tasks
+   - Regular progress reports to coordinator
+   - Cross-agent communication only when needed
+
+3. **Integration:**
+   - Coordinator collects completed work
+   - Integration agent validates compatibility
+   - Conflict resolution if needed
+   - Atomic commits to repository
+
+4. **Verification:**
+   - Testing agent validates implementations
+   - Documentation agent reviews completeness
+   - Security agent audits code
+   - All checks pass before merging
+
+### Communication Patterns
+
+**Agent → Coordinator:**
+- Status updates: `{"agent_id": "agent_1", "task_id": "10", "status": "in_progress", "progress": 60}`
+- Blocking issues: `{"agent_id": "agent_1", "task_id": "10", "status": "blocked", "reason": "awaiting API spec"}`
+- Completion: `{"agent_id": "agent_1", "task_id": "10", "status": "completed", "files": ["src/client.ts", "tests/client.test.ts"]}`
+
+**Coordinator → Agent:**
+- Task assignment: `{"task_id": "10", "description": "Implement UAPP TypeScript SDK", "priority": "high", "dependencies": []}`
+- Reassignment: `{"task_id": "10", "reason": "Agent 1 blocked, moving to Agent 2"}`
+- Cancellation: `{"task_id": "10", "reason": "Requirements changed"}`
+
+**Agent → Agent (Direct):**
+- API clarification: `{"from": "agent_1", "to": "agent_2", "question": "Signature format for EVM?"}`
+- Code review: `{"from": "agent_5", "to": "agent_1", "file": "src/client.ts", "feedback": "Add error handling"}`
+
+### File Ownership Rules
+
+When multiple agents work concurrently:
+
+1. **Clear Ownership:**
+   - Each task has assigned files
+   - Ownership tracked in task assignment
+   - Agents work in separate branches
+   - Merge by coordinator
+
+2. **Conflict Prevention:**
+   - Shared specs (pay.md, buy.md): Read-only during parallel work
+   - SDK implementations: Separate directories (typescript/, python/)
+   - Common types: Shared library, atomic updates
+   - Documentation: Separate sections per agent
+
+3. **Merge Protocol:**
+   - Feature branches for each agent
+   - Coordinator integrates via pull requests
+   - Automatic conflict resolution when possible
+   - Manual resolution for conflicts
+
+### Progress Tracking
+
+**Swarm Dashboard View:**
+```
+Phase 1: SDK Implementation
+  Agent 1 (UAPP TS): ████████████████ 80% (pending)
+  Agent 2 (ACDP TS): ████████████████ 75% (in_progress)
+  Agent 3 (UAPP Python): ██████████ 50% (in_progress)
+  Agent 4 (ACDP Python): ██████████ 45% (in_progress)
+
+Phase 2: Testing
+  Agent 5 (Tests): ████ 20% (pending)
+
+Phase 3: Infrastructure
+  Agent 7 (Registry): ██ 10% (pending)
+  Agent 8 (Facilitator): ██ 10% (pending)
+```
+
+### Getting Started with Swarm
+
+For agents working on this project:
+
+1. **Load Swarm Coordination:**
+   ```
+   /swarm
+   ```
+   This skill provides patterns for decomposing tasks and coordinating multiple agents
+
+2. **Check Current Tasks:**
+   Review the "Current Active Tasks" section above
+   Identify available work matching your capabilities
+   Check dependencies before starting
+
+3. **Claim Task:**
+   Notify coordinator of task acceptance
+   Start work immediately
+   Report progress regularly
+
+4. **Complete Task:**
+   Mark task as completed
+   Submit work for verification
+   Await integration before starting new task
+
+### Best Practices for Multi-Agent Work
+
+- **Start immediately:** Don't announce, just work
+- **Report progress:** Frequent, concise updates
+- **Ask early:** Don't be blocked, communicate blockers
+- **Atomic changes:** Complete one unit, commit, move to next
+- **Verify locally:** Run tests before marking complete
+- **Respect ownership:** Don't edit files owned by other agents
+- **Merge carefully:** Use coordinator for integration
 
 ---
 

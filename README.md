@@ -251,9 +251,9 @@ Areas where we need help:
 
 ## Community
 
-- **Discord:** [discord.gg/uapp](https://discord.gg/uapp) - Chat with the community
-- **Twitter:** [@uapp_protocol](https://twitter.com/uapp_protocol) - News and updates
-- **GitHub Discussions:** [discussions](https://github.com/uapp/protocol/discussions) - Questions and ideas
+- **Email:** codingsh@pm.me - Direct contact
+- **Telegram:** [@codingsh](https://t.me/codingsh) - Chat and support
+- **GitHub:** [developerfred/pandb](https://github.com/developerfred/pandb) - Repository
 
 ## License
 
