@@ -140,6 +140,15 @@ tasks:
     created_at: "2026-01-13"
     description: "Implement REST API, database schema, search and filtering, reputation tracking"
     
+  - id: "task-017"
+    title: "Add swarm coordination example"
+    priority: "low"
+    status: "pending"
+    assigned_to: "unassigned"
+    dependencies: []
+    created_at: "2026-01-13"
+    description: "Create example demonstrating YAML-based swarm coordination system usage"
+    
   - id: "task-006"
     title: "Implement payment facilitator service"
     priority: "high"
