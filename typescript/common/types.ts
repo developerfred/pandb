@@ -100,9 +100,9 @@ export interface ServiceListing {
   description: string;
   category: string;
   capabilities: string[];
-  pricing: PricingModel;
+  pricing: any;
   endpoint: string;
-  authentication: Authentication;
+  authentication: any;
   sla?: SLA;
   tags: string[];
   version: string;
@@ -132,7 +132,7 @@ export interface WalletConfig {
   privateKey: string;
   type: NetworkType;
   chainId?: ChainId;
-  budget?: BudgetConfig;
+  budget?: any;
 }
 
 export interface BudgetConfig {
@@ -153,4 +153,25 @@ export interface UAPPHeaders {
   'X-Payment-Proof': string;
   'X-Payment-Required'?: string;
   'X-Payment-Settlement'?: string;
+}
+
+export interface EVMNetworkConfig {
+  chainId: ChainId;
+  rpcUrl?: string;
+  tokenAddress: Address;
+  gasPrice?: string;
+  gasLimit?: number;
+}
+
+export interface SVMNetworkConfig {
+  cluster: string;
+  rpcUrl?: string;
+  tokenMint: Address;
+  feePayer?: Address;
+}
+
+export interface LightningNetworkConfig {
+  invoice: string;
+  nodeUrl?: string;
+  maxFeeMsat?: number;
 }
