@@ -131,6 +131,16 @@ tasks:
     dependencies: ["task-001", "task-002", "task-003", "task-004"]
     created_at: "2026-01-13"
     description: "Unit tests, integration tests, E2E tests, mock payment providers, test coverage > 80%"
+    
+  - id: "task-008"
+    title: "Create ACDP TypeScript example"
+    priority: "medium"
+    status: "completed"
+    assigned_to: "ts-acdp"
+    dependencies: ["task-002"]
+    created_at: "2026-01-13"
+    completed_at: "2026-01-13"
+    description: "Demonstrate ACDP client usage with discovery, comparison, and procurement"
 
 protocol:
   communication_format: "yaml"
