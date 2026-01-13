@@ -415,7 +415,19 @@ For questions about this AGENTS.md file or project in general:
 
 ## Multi-Agent Collaboration
 
-This project is designed for parallel agent coordination using swarm patterns.
+This project uses **YAML-based swarm coordination system** for parallel agent communication and task management.
+
+### Swarm Coordination System
+
+The project uses `swarm.yml` as the central coordination file. This YAML file:
+
+- Defines all agents in the swarm
+- Tracks task assignments and status
+- Manages dependencies between tasks
+- Provides real-time coordination state
+- Easier for agents to parse than markdown
+
+**Read `swarm.yml` for current swarm state.**
 
 ### When to Spawn Multiple Agents
 
@@ -445,8 +457,148 @@ Multiple agents should work in parallel when:
    - One agent: Monitoring dashboard
    - Independent development paths
 
-### Swarm Coordination Pattern
+### YAML Communication Protocol
 
+Agents communicate using the `swarm.yml` file as a shared state database.
+
+**Agent Actions:**
+- Claim a task: Update `assigned_to` field with agent ID
+- Update status: Change task `status` field
+- Report progress: Add progress updates to task metadata
+- Mark complete: Set status to `completed`
+- Request help: Create blocking issues in task metadata
+
+**Coordinator Actions:**
+- Assign task: Set `assigned_to` field
+- Reassign task: Change `assigned_to` to different agent
+- Cancel task: Set status to `cancelled` with reason
+- Monitor progress: Read status updates from all agents
+- Resolve conflicts: Handle task dependencies
+
+**Example Agent Update:**
+```yaml
+tasks:
+  - id: "task-001"
+    title: "Implement UAPP TypeScript SDK core"
+    status: "in_progress"
+    progress: "Started payment client implementation"
+    assigned_to: "ts-uapp"
+```
+
+### Current Swarm State
+
+See `swarm.yml` for real-time swarm coordination state.
+
+### Agent Roles
+
+**Coordinator Agent (Oracle):**
+- Task decomposition and planning
+- Dependency management
+- Conflict resolution
+- Integration and finalization
+- Monitors swarm.yml state
+
+**Specialist Agents (Swarm Workers):**
+- Autonomous execution of assigned tasks
+- Parallel development
+- Atomic commits
+- Update swarm.yml with progress
+
+**Verification Agents:**
+- Code review and validation
+- Test execution and reporting
+- Security audit
+- Documentation verification
+
+### Coordination Protocol
+
+**1. Task Assignment:**
+- Coordinator assigns task to agent by updating `swarm.yml`
+- Agent reads swarm.yml and claims task
+- Agent updates status as they work
+
+**2. Parallel Execution:**
+- Agents work independently on assigned tasks
+- No blocking dependencies between same-phase tasks
+- Regular progress updates in swarm.yml
+- Cross-agent communication only when needed
+
+**3. Integration:**
+- Coordinator collects completed work
+- Integration agent validates compatibility
+- Conflict resolution if needed
+- Atomic commits to repository
+
+**4. Verification:**
+- Testing agent validates implementations
+- Documentation agent reviews completeness
+- Security agent audits code
+- All checks pass before merging
+
+### Communication Patterns
+
+**Agent → Coordinator (via swarm.yml):**
+```yaml
+# Agent updates task status
+tasks:
+  - id: "task-001"
+    status: "in_progress"
+    progress: "40% complete"
+    updated_at: "2026-01-13T12:00:00Z"
+```
+
+**Coordinator → Agent (via swarm.yml):**
+```yaml
+# Coordinator assigns task
+tasks:
+  - id: "task-002"
+    assigned_to: "ts-acdp"
+    status: "pending"
+```
+
+**Agent → Agent (Direct):**
+- API clarification (comments in code)
+- Code review (PR reviews)
+
+### File Ownership Rules
+
+When multiple agents work concurrently:
+
+1. **Clear Ownership:**
+   - Each task has assigned files in swarm.yml
+   - Ownership tracked per task
+   - Agents work in separate branches
+   - Merge by coordinator
+
+2. **Conflict Prevention:**
+   - Shared specs (pay.md, buy.md): Read-only during parallel work
+   - SDK implementations: Separate directories (typescript/, python/)
+   - Common types: Shared library, atomic updates
+   - Documentation: Separate sections per agent
+   - swarm.yml: Single source of truth for coordination
+
+3. **Merge Protocol:**
+   - Feature branches for each agent
+   - Coordinator integrates via pull requests
+   - Automatic conflict resolution when possible
+   - Manual resolution for conflicts
+
+### Progress Tracking
+
+**Real-time Dashboard (via swarm.yml):**
+```bash
+# View current swarm state
+cat swarm.yml | yq '.tasks[] | select(.status == "in_progress")'
+```
+
+**Example Output:**
+```
+Phase 1: Foundation
+  ✓ UAPP Spec Complete
+  ✓ ACDP Spec Complete
+  ⏳ TypeScript SDK - 40% (ts-uapp)
+  ⏳ Python SDK - 0% (py-uapp)
+  ⏳ Tests - 0% (test-agent)
 ```
 ┌──────────────────────────────────────────────────────────┐
 │                  Coordinator Agent                   │

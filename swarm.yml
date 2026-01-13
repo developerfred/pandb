@@ -1,0 +1,167 @@
+version: "1.0.0"
+last_updated: "2026-01-13"
+
+swarm:
+  coordinator:
+    id: "oracle"
+    name: "Oracle Agent"
+    type: "coordinator"
+    status: "active"
+    
+  workers:
+    - id: "ts-uapp"
+      name: "TypeScript UAPP SDK"
+      type: "worker"
+      status: "pending"
+      capabilities:
+        - "typescript"
+        - "payment"
+        - "evm"
+        - "svm"
+      files:
+        - "typescript/uapp/client.ts"
+        - "typescript/common/types.ts"
+        
+    - id: "ts-acdp"
+      name: "TypeScript ACDP SDK"
+      type: "worker"
+      status: "pending"
+      capabilities:
+        - "typescript"
+        - "discovery"
+        - "commerce"
+        - "comparison"
+      files:
+        - "typescript/acdp/client.ts"
+        - "typescript/common/types.ts"
+        
+    - id: "py-uapp"
+      name: "Python UAPP SDK"
+      type: "worker"
+      status: "pending"
+      capabilities:
+        - "python"
+        - "payment"
+      files:
+        - "python/uapp/client.py"
+        
+    - id: "py-acdp"
+      name: "Python ACDP SDK"
+      type: "worker"
+      status: "pending"
+      capabilities:
+        - "python"
+        - "discovery"
+        - "commerce"
+      files:
+        - "python/acdp/client.py"
+        
+    - id: "test-agent"
+      name: "Testing & Validation"
+      type: "verifier"
+      status: "pending"
+      capabilities:
+        - "testing"
+        - "validation"
+      files:
+        - "tests/unit/"
+        - "tests/integration/"
+
+tasks:
+  - id: "task-001"
+    title: "Implement UAPP TypeScript SDK core"
+    priority: "high"
+    status: "pending"
+    assigned_to: "ts-uapp"
+    dependencies: []
+    created_at: "2026-01-13"
+    description: "Create payment client with signature verification, network adapters for EVM/SVM/Lightning, wallet integration"
+    
+  - id: "task-002"
+    title: "Implement ACDP TypeScript SDK core"
+    priority: "high"
+    status: "pending"
+    assigned_to: "ts-acdp"
+    dependencies: []
+    created_at: "2026-01-13"
+    description: "Create discovery client, comparison engine, procurement workflow, registry API client"
+    
+  - id: "task-003"
+    title: "Implement UAPP Python SDK core"
+    priority: "high"
+    status: "pending"
+    assigned_to: "py-uapp"
+    dependencies: []
+    created_at: "2026-01-13"
+    description: "Create payment client with signature verification, network adapters for EVM/SVM/Lightning, wallet integration"
+    
+  - id: "task-004"
+    title: "Implement ACDP Python SDK core"
+    priority: "high"
+    status: "pending"
+    assigned_to: "py-acdp"
+    dependencies: []
+    created_at: "2026-01-13"
+    description: "Create discovery client, comparison engine, procurement workflow, registry API client"
+    
+  - id: "task-005"
+    title: "Create service registry backend"
+    priority: "high"
+    status: "pending"
+    assigned_to: "unassigned"
+    dependencies: []
+    created_at: "2026-01-13"
+    description: "Implement REST API, database schema, search and filtering, reputation tracking"
+    
+  - id: "task-006"
+    title: "Implement payment facilitator service"
+    priority: "high"
+    status: "pending"
+    assigned_to: "unassigned"
+    dependencies: []
+    created_at: "2026-01-13"
+    description: "Payment verification API, gasless transaction support, multi-network routing"
+    
+  - id: "task-007"
+    title: "Create comprehensive test suite"
+    priority: "medium"
+    status: "pending"
+    assigned_to: "test-agent"
+    dependencies: ["task-001", "task-002", "task-003", "task-004"]
+    created_at: "2026-01-13"
+    description: "Unit tests, integration tests, E2E tests, mock payment providers, test coverage > 80%"
+
+protocol:
+  communication_format: "yaml"
+  heartbeat_interval: 60
+  
+phases:
+  - id: "phase-1"
+    name: "Foundation"
+    status: "in_progress"
+    tasks: ["task-001", "task-002", "task-003", "task-004"]
+    
+  - id: "phase-2"
+    name: "Core SDKs"
+    status: "pending"
+    tasks: ["task-001", "task-002", "task-003", "task-004", "task-007"]
+    
+  - id: "phase-3"
+    name: "Infrastructure"
+    status: "pending"
+    tasks: ["task-005", "task-006"]
+    
+  - id: "phase-4"
+    name: "Testing & Validation"
+    status: "pending"
+    tasks: ["task-007"]
+
+repositories:
+  - id: "main"
+    url: "https://github.com/developerfred/pandb"
+    branch: "main"
+    
+  - id: "specs"
+    url: "https://github.com/developerfred/pandb"
+    branch: "main"
+    path: "specs"

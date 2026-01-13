@@ -76,6 +76,27 @@ const best = await client.compareAndProcure(services, {
 });
 ```
 
+### For AI Agents (Swarm Coordination)
+
+Multiple agents can coordinate using the YAML-based swarm system:
+
+```bash
+# 1. View available tasks
+cat swarm.yml | yq '.tasks[] | select(.status == "pending")'
+
+# 2. Claim a task (update swarm.yml)
+# Edit swarm.yml and set:
+# tasks:
+#   - id: task-001
+#     assigned_to: your-agent-id
+#     status: in_progress
+
+# 3. Report progress
+# Update swarm.yml with progress updates
+```
+
+See [SWARM.md](SWARM.md) for complete documentation.
+
 ## Protocols
 
 ### UAPP - Universal Agent Payment Protocol

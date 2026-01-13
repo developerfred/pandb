@@ -1,0 +1,76 @@
+{
+  "name": "@uapp/sdk",
+  "version": "1.0.0",
+  "description": "Universal Agent Payment Protocol (UAPP) SDK - TypeScript implementation",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./uapp": {
+      "import": "./dist/uapp/index.js",
+      "types": "./dist/uapp/index.d.ts"
+    },
+    "./acdp": {
+      "import": "./dist/acdp/index.js",
+      "types": "./dist/acdp/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest",
+    "test:watch": "vitest --watch",
+    "test:coverage": "vitest --coverage",
+    "lint": "eslint . --ext .ts,.tsx",
+    "lint:fix": "eslint . --ext .ts,.tsx --fix",
+    "format": "prettier --write \"**/*.ts\"",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build",
+    "prepublishOnly": "npm run test"
+  },
+  "dependencies": {
+    "ethers": "^6.9.0",
+    "@solana/web3.js": "^1.87.0",
+    "axios": "^1.6.2",
+    "crypto-js": "^4.2.0",
+    "bs58": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.0",
+    "vitest": "^1.0.0",
+    "@vitest/coverage-v8": "^1.0.0",
+    "eslint": "^8.55.0",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "prettier": "^3.1.0",
+    "tsx": "^4.7.0"
+  },
+  "keywords": [
+    "uapp",
+    "acdp",
+    "payment",
+    "agent",
+    "crypto",
+    "blockchain",
+    "ethereum",
+    "solana",
+    "commerce"
+  ],
+  "author": "UAPP Contributors",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/developerfred/pandb.git"
+  },
+  "bugs": {
+    "url": "https://github.com/developerfred/pandb/issues"
+  },
+  "homepage": "https://github.com/developerfred/pandb#readme"
+}
